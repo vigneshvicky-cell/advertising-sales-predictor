@@ -8,17 +8,24 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 model = joblib.load("advertising_model.pkl")
 
+
 class AdData(BaseModel):
     TV: float
     Radio: float
     Newspaper: float
+
+
+@app.get("/")
+def home():
+    return {"message": "Sales Predictor API is running"}
+
 
 @app.post("/predict")
 def predict(data: AdData):
@@ -26,5 +33,5 @@ def predict(data: AdData):
         [[data.TV, data.Radio, data.Newspaper]],
         columns=["TV", "Radio", "Newspaper"],
     )
-    sales = model.predict(df)[0]
-    return {"sales": round(float(sales), 2)}
+    prediction = model.predict(df)
+    return {"predicted_sales": round(float(prediction[0]), 2)}
