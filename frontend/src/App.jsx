@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import "./App.css";
 
-const API_URL = "https://advertising-sales-predictor-1.onrender.com/";
+const API_URL = "https://advertising-sales-predictor-1.onrender.com";
 
 function CountUp({ value }) {
   const [n, setN] = useState(0);
