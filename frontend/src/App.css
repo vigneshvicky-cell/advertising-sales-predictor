@@ -1,42 +1,234 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #05070d;
+  font-family: "Segoe UI", sans-serif;
+  color: #e8f6ff;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow: hidden;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(5, 7, 13, 0.82), rgba(5, 7, 13, 0.92)),
+    url("/pg.png") center / cover no-repeat;
+  animation: bgZoom 20s ease-in-out infinite alternate;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+@keyframes bgZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+.orb1 { width: 340px; height: 340px; background: #22ff6a; top: -80px; left: -80px; }
+.orb2 { width: 380px; height: 380px; background: #ff3b3b; bottom: -100px; right: -100px; animation-delay: -4s; }
+.orb3 { width: 260px; height: 260px; background: #00e5ff; top: 40%; left: 55%; animation-delay: -8s; }
+
+@keyframes floatOrb {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(60px, -50px) scale(1.25); }
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 12px #00e5ff;
+  opacity: 0;
+  animation: rise linear infinite;
+  z-index: 1;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.title {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #22ff6a, #00e5ff, #ff3b3b, #00e5ff, #22ff6a);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite, dropIn 1s ease both;
+}
+
+@keyframes shine {
+  to { background-position: 300% 0; }
+}
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.subtitle {
+  position: relative;
+  z-index: 2;
+  margin: 8px 0 32px;
+  color: #9fdcff;
+  letter-spacing: 1px;
+  animation: dropIn 1.2s ease both;
 }
 
 .card {
-  padding: 2em;
+  position: relative;
+  z-index: 2;
+  width: min(440px, 100%);
+  padding: 32px;
+  border-radius: 24px;
+  background: rgba(10, 18, 30, 0.6);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.2), 0 30px 60px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease-out;
+  animation: cardIn 1s ease both, glow 4s ease-in-out infinite alternate;
 }
 
-.read-the-docs {
-  color: #888;
+@keyframes cardIn {
+  from { opacity: 0; filter: blur(10px); margin-top: 60px; }
+  to { opacity: 1; filter: blur(0); margin-top: 0; }
+}
+@keyframes glow {
+  from { box-shadow: 0 0 25px rgba(34, 255, 106, 0.25), 0 30px 60px rgba(0, 0, 0, 0.6); }
+  to { box-shadow: 0 0 45px rgba(255, 59, 59, 0.3), 0 30px 60px rgba(0, 0, 0, 0.6); }
+}
+
+.field {
+  margin-bottom: 20px;
+  animation: slideUp 0.7s ease both;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #9fdcff;
+}
+.icon { display: inline-block; animation: bob 2.5s ease-in-out infinite; }
+@keyframes bob {
+  50% { transform: translateY(-4px) rotate(-8deg); }
+}
+
+.field input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+.field input:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+  transform: translateY(-2px) scale(1.02);
+}
+
+button {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-top: 8px;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #00e5ff, #22ff6a);
+  color: #031018;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: sweep 2.8s infinite;
+}
+button:hover { transform: translateY(-3px) scale(1.03); }
+button:disabled { opacity: 0.7; cursor: wait; }
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 28px rgba(0, 229, 255, 0.7); }
+}
+@keyframes sweep {
+  to { left: 160%; }
+}
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(3, 16, 24, 0.3);
+  border-top-color: #031018;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error {
+  margin-top: 16px;
+  color: #ff6b6b;
+  text-align: center;
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.result {
+  margin-top: 24px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(34, 255, 106, 0.08);
+  border: 1px solid rgba(34, 255, 106, 0.5);
+  animation: pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.result p { color: #9fdcff; font-size: 0.9rem; }
+.result h2 {
+  font-size: 3rem;
+  color: #22ff6a;
+  text-shadow: 0 0 25px rgba(34, 255, 106, 0.8);
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6) rotateX(60deg); }
+  to { opacity: 1; transform: scale(1) rotateX(0); }
 }
